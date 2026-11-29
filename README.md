@@ -26,7 +26,7 @@ To keep engineering attribution clear, the table below summarizes the module bou
 
 | Module | Inherited from Upstream Baseline | Refactored / Added in `inklayer` |
 | :--- | :--- | :--- |
-| **Canvas Rendering** | Dual-layer Canvas (`dry` / `wet`) foundation, single-stroke incremental append, coordinate conversion | Three-layer ink Canvas (`dry` / `wetHead` / `wet`) for head caching, tail updates, and commit transitions; per-stroke outline computation reduced from $O(n^{2})$ to $O(n)$ |
+| **Canvas Rendering** | Dual-layer Canvas (`dry` / `wet`) foundation, single-stroke incremental append, coordinate conversion | Three-layer ink Canvas (`dry` / `wetHead` / `wet`) for head caching, tail updates, and commit transitions; per-stroke outline computation reduced from $`O(n^{2})`$ to $`O(n)`$ |
 | **Zoom & Selection** | Basic point and rectangle hit-testing, command-pattern `History` | RAF frame batching during zooming; fixed virtual paper coordinates with bounds caching; `Path2D` vector outline reuse with viewport-scoped Canvas redraws |
 | **Input & Geometry** | `PointerController`, `coalesced` event sampling, `PalmRejection` framework, `perfect-freehand` wrapper | Guided pressure calibration (linear normalization using the 5th and 95th percentiles of sampled strokes); dedicated short-stroke rendering for mathematical formula strokes |
 | **PDF Annotation** | — | `PDF.js`-based sidecar annotation overlay |
@@ -67,13 +67,17 @@ flowchart TD
 
 ([`src/canvas/renderer.ts`](src/canvas/renderer.ts))
 
-Ink rendering is split across a dry ink layer (`dry`), a stabilized head layer (`wetHead`), and a dynamic tail layer (`wet`). Given $n$ accumulated points in the current stroke and $c$ points already baked onto `wetHead`, outlines are generated in segments using a **64-point tail + 32-point step + 10-point seam overlap**:
+Ink rendering is split across a dry ink layer (`dry`), a stabilized head layer (`wetHead`), and a dynamic tail layer (`wet`). Given $`n`$ accumulated points in the current stroke and $`c`$ points already baked onto `wetHead`, outlines are generated in segments using a **64-point tail + 32-point step + 10-point seam overlap**:
 
-$$t = \max(0, n - 64), \qquad b = \begin{cases} t, & t - c \ge 32 \\ c, & t - c < 32 \end{cases}$$
+```math
+t = \max(0, n - 64), \qquad b = \begin{cases} t, & t - c \ge 32 \\ c, & t - c < 32 \end{cases}
+```
 
-$$\text{Baked segment} = [\max(0, c - 10),\, b], \qquad \text{Dynamic tail} = [\max(0, b - 10),\, n]$$
+```math
+\text{Baked segment} = [\max(0, c - 10),\, b], \qquad \text{Dynamic tail} = [\max(0, b - 10),\, n]
+```
 
-* **Complexity optimization**: In upstream InkedMark, appending new points required recomputing and redrawing all preceding points together. This project performs localized clearing and redrawing only on the stroke tail, reducing per-stroke outline input points from $O(n^2)$ to $O(n)$.
+* **Complexity optimization**: In upstream InkedMark, appending new points required recomputing and redrawing all preceding points together. This project performs localized clearing and redrawing only on the stroke tail, reducing per-stroke outline input points from $`O(n^2)`$ to $`O(n)`$.
 * To preserve visual quality, highlighters and ultra-thin pens bypass this incremental path.
 
 ### 2. Frame-Batched Zooming & Vector Path Reuse
@@ -82,14 +86,14 @@ $$\text{Baked segment} = [\max(0, c - 10),\, b], \qquad \text{Dynamic tail} = [\
 
 Strokes are stored in fixed coordinates with cached `Path2D` vector outlines:
 
-* **Frame batching & bounds caching**: High-frequency zoom events are merged and committed per screen refresh frame via RAF (event count $E \to$ frame count $F$); cached document height bounds are reused during zooming instead of scanning all document points on every event.
+* **Frame batching & bounds caching**: High-frequency zoom events are merged and committed per screen refresh frame via RAF (event count $`E \to`$ frame count $`F`$); cached document height bounds are reused during zooming instead of scanning all document points on every event.
 * **Eliminating vector outline recomputation**: Existing `Path2D` stroke outlines are reused during zooming; the renderer only recalculates and redraws the visible Canvas region based on the current viewport, without recomputing stroke geometry.
 
 ### 3. Guided Pressure Calibration & Short-Stroke Correction
 
 ([`src/ink/calibration.ts`](src/ink/calibration.ts), [`src/ink/pressure.ts`](src/ink/pressure.ts), [`src/ink/freehand.ts`](src/ink/freehand.ts))
 
-* **Guided pressure calibration**: Effective pressure ranges vary considerably across styluses, and naive min/max normalization is easily skewed by ultra-light or overly heavy outliers. After collecting valid strokes on the test pad, the calibrator uses the $P_{05}/P_{95}$ percentiles to linearly map the working pressure interval to $[0, 1]$, allowing users to further fine-tune writing feel with four response curves and a $\gamma$ parameter.
+* **Guided pressure calibration**: Effective pressure ranges vary considerably across styluses, and naive min/max normalization is easily skewed by ultra-light or overly heavy outliers. After collecting valid strokes on the test pad, the calibrator uses the $`P_{05}/P_{95}`$ percentiles to linearly map the working pressure interval to $`[0, 1]`$, allowing users to further fine-tune writing feel with four response curves and a $`\gamma`$ parameter.
 * **Short-stroke correction**: Ultra-thin, short strokes such as mathematical subscripts/superscripts and decimal points often distort or degenerate under the fixed thresholds of the underlying freehand library. The renderer densifies strokes with too few points via interpolation along the longest segments, scales ultra-thin short strokes up during outline generation before scaling them back proportionally to improve fitting quality, and preserves stationary single-point taps instead of discarding them (better aligned with handwritten mathematics).
 
 > For full formulas, the five-step calibration workflow, and known limitations, see [`docs/math-calibration.md`](docs/math-calibration.md).
@@ -98,9 +102,11 @@ Strokes are stored in fixed coordinates with cached `Path2D` vector outlines:
 
 ([`src/pdf/pdf-controller.ts`](src/pdf/pdf-controller.ts), [`src/model/pdf-document.ts`](src/model/pdf-document.ts), [`src/view/paged-background.ts`](src/view/paged-background.ts))
 
-Strokes and source document metadata are persisted in a `<original-filename>.ink.md` sidecar file without modifying the original PDF. Multi-page PDFs (page width $w_i$, height $h_i$, page gap $g = 24$, maximum page width $W = \max_i w_i$) are mapped into unified paper coordinates:
+Strokes and source document metadata are persisted in a `<original-filename>.ink.md` sidecar file without modifying the original PDF. Multi-page PDFs (page width $`w_i`$, height $`h_i`$, page gap $`g = 24`$, maximum page width $`W = \max_i w_i`$) are mapped into unified paper coordinates:
 
-$$x_i = \frac{W - w_i}{2}, \qquad y_i = \sum_{j < i} (h_j + g)$$
+```math
+x_i = \frac{W - w_i}{2}, \qquad y_i = \sum_{j < i} (h_j + g)
+```
 
 ## Deterministic Complexity & Regression Gates
 
@@ -115,10 +121,10 @@ $$x_i = \frac{W - w_i}{2}, \qquad y_i = \sum_{j < i} (h_j + g)$$
 
 | Metric | Fixed Workload | Complexity Change | Change Relative to the Old Model (Ratio / Reduction) |
 | :--- | :--- | :--- | :--- |
-| Long-stroke outline input points | $n = 5000$ points, $+4$ points per frame | **$O(n^2) \to O(n)$** | Approximately $1/27.1$, $-96.31\%$ |
-| Zoom boundary point visits | $D = 96{,}000$ points (4000 strokes $\times$ 24 points), $E = 240$ zoom events | **$O(E \cdot D) \to O(D)$** | $1/240$, $-99.58\%$ |
-| Selection move coordinate writes | $S = 600$ strokes $\times$ 40 points, $E = 240$ moves | **$O(E \cdot SP) \to O(SP)$** | $1/240$, $-99.58\%$ |
-| Selection move path draws | Document with $N = 4000$ strokes, $S = 600$ selected strokes, $F = 60$ frames of display commits | **$O(E \cdot N) \to O(N + F \cdot S)$** | Approximately $1/21.8$, $-95.42\%$ |
+| Long-stroke outline input points | $`n = 5000`$ points, $`+4`$ points per frame | **$`O(n^2) \to O(n)`$** | Approximately $`1/27.1`$, -96.31% |
+| Zoom boundary point visits | $`D = 96{,}000`$ points (4000 strokes $`\times`$ 24 points), $`E = 240`$ zoom events | **$`O(E \cdot D) \to O(D)`$** | $`1/240`$, -99.58% |
+| Selection move coordinate writes | $`S = 600`$ strokes $`\times`$ 40 points, $`E = 240`$ moves | **$`O(E \cdot SP) \to O(SP)`$** | $`1/240`$, -99.58% |
+| Selection move path draws | Document with $`N = 4000`$ strokes, $`S = 600`$ selected strokes, $`F = 60`$ frames of display commits | **$`O(E \cdot N) \to O(N + F \cdot S)`$** | Approximately $`1/21.8`$, -95.42% |
 
 ### 3. Unoptimized Baseline Comparison
 
@@ -128,8 +134,8 @@ $$x_i = \frac{W - w_i}{2}, \qquad y_i = \sum_{j < i} (h_j + g)$$
 
 ### 4. Applicability & Excluded Work:
 
-- The long-stroke $O(n^2) \to O(n)$ improvement applies only to standard opaque pens; ultra-thin pens and highlighter strokes fall back to the original model to preserve visual quality.
-- The $F = 60$ in the table is an input assumption of the frame-batching model, not a measured 60 FPS
+- The long-stroke $`O(n^2) \to O(n)`$ improvement applies only to standard opaque pens; ultra-thin pens and highlighter strokes fall back to the original model to preserve visual quality.
+- The $`F = 60`$ in the table is an input assumption of the frame-batching model, not a measured 60 FPS
 - All operation counts exclude in-memory array allocations, Canvas pixel clearing, and mobile GPU compositing time.
 
 ### 5. Local Reproduction Commands
@@ -173,7 +179,7 @@ npm run lint
 
 ## Known Limitations
 
-* **Pressure calibration is not fully automated**: Clicking `Use sampled pressure range` only enables pressure sensitivity and populates the input interval `[inputMin, inputMax]`; curve shape, $\gamma$, and smoothing still require manual fine-tuning to personal preference.
+* **Pressure calibration is not fully automated**: Clicking `Use sampled pressure range` only enables pressure sensitivity and populates the input interval `[inputMin, inputMax]`; curve shape, $`\gamma`$, and smoothing still require manual fine-tuning to personal preference.
 * **Cache and memory boundaries**: The page-level vector batch cache currently has no hard LRU capacity limit, and initial construction or invalidation requires traversing the document; opening a PDF reads the full file bytes upfront, without streaming on-demand loading for very large PDFs.
 * **Testing boundaries**: All unit tests rely on mocked canvases and deterministic models; mobile GPU compositing behavior, writing feel, and IME compatibility must be verified on real devices in a clean test vault.
 
