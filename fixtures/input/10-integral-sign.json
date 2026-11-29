@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "name": "integral-sign",
+    "capturedAt": "2026-08-20T00:00:00.000Z",
+    "device": "synthetic-pen",
+    "app": "inklayer fixture generator",
+    "presetId": "math-black",
+    "synthetic": true,
+    "notes": "Integral-sign gesture."
+  },
+  "records": [
+    {
+      "type": "down",
+      "timeStamp": 0,
+      "sample": { "x": 55, "y": 10, "pressure": 0.35, "tiltX": 0, "tiltY": 0, "timeStamp": 0 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 24,
+      "sample": { "x": 35, "y": 95, "pressure": 0.55, "tiltX": 0, "tiltY": 0, "timeStamp": 24 },
+      "coalescedSamples": [
+        { "x": 42, "y": 14, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 4 },
+        { "x": 38, "y": 32, "pressure": 0.55, "tiltX": 0, "tiltY": 0, "timeStamp": 8 },
+        { "x": 42, "y": 52, "pressure": 0.6, "tiltX": 0, "tiltY": 0, "timeStamp": 12 },
+        { "x": 43, "y": 72, "pressure": 0.55, "tiltX": 0, "tiltY": 0, "timeStamp": 16 },
+        { "x": 35, "y": 90, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 20 },
+        { "x": 25, "y": 95, "pressure": 0.35, "tiltX": 0, "tiltY": 0, "timeStamp": 24 }
+      ],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 27,
+      "sample": { "x": 22, "y": 94, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 27 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    }
+  ]
+}

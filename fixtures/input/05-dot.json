@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "name": "single-dot",
+    "capturedAt": "2026-08-20T00:00:00.000Z",
+    "device": "synthetic-pen",
+    "app": "inklayer fixture generator",
+    "presetId": "review-red",
+    "synthetic": true,
+    "notes": "Pointer down/up at one coordinate."
+  },
+  "records": [
+    {
+      "type": "down",
+      "timeStamp": 0,
+      "sample": { "x": 40, "y": 40, "pressure": 0.7, "tiltX": 0, "tiltY": 0, "timeStamp": 0 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 6,
+      "sample": { "x": 40, "y": 40, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 6 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    }
+  ]
+}

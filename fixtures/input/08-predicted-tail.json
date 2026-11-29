@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "name": "predicted-tail",
+    "capturedAt": "2026-08-20T00:00:00.000Z",
+    "device": "synthetic-pen",
+    "app": "inklayer fixture generator",
+    "presetId": "math-black",
+    "synthetic": true,
+    "notes": "Predicted tail is counted for diagnostics but never committed by replay."
+  },
+  "records": [
+    {
+      "type": "down",
+      "timeStamp": 0,
+      "sample": { "x": 10, "y": 70, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 0 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 10,
+      "sample": { "x": 50, "y": 40, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 10 },
+      "coalescedSamples": [
+        { "x": 30, "y": 55, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 5 },
+        { "x": 50, "y": 40, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 10 }
+      ],
+      "predictedSamples": [
+        { "x": 65, "y": 30, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 13 },
+        { "x": 80, "y": 20, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 16 }
+      ]
+    },
+    {
+      "type": "up",
+      "timeStamp": 18,
+      "sample": { "x": 55, "y": 38, "pressure": 0.1, "tiltX": 0, "tiltY": 0, "timeStamp": 18 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "01-slow-line.json": "ad022f47b1f54086cd46007135f48b7ed2a4a96796cbdf2c32d3336ea035ea24",
+  "02-fast-flick.json": "a7d495ad358b788140c2ff7aab8d75adae5f7ca79238cc21cc4fea1599555d64",
+  "03-pressure-ramp.json": "c97587ddcf4595c8810d8b620ac1db5e8ed41a56147a5fc7487f141667e1a88a",
+  "04-tight-curve.json": "bfdee5131747a1bba6f1d0b7499b46933348ac66fb831bb0462b69eac3b9eb4c",
+  "05-dot.json": "d50509bc00b1b8e63acc4dcf236e9d910f799dfec062120a5b1fdda1031bd644",
+  "06-cancel-salvage.json": "fc84df02c3372c1b3b6c0c6013181ea440f1b710347ec0f4de8bfe1022e79eb2",
+  "07-coalesced-burst.json": "a079b093a0e16061cc8cdda4df24cbe6400c910664a8a7842ce77833e03413eb",
+  "08-predicted-tail.json": "32a76b5ae8ad6cfbd047d6b05eb5ef0d8630b4aa66a87385cf2b70ae1388f297",
+  "09-heavy-to-light.json": "8c53c5f31d1a392d3a1c4d5ced43d413f28665495835445e4235c8dd711dcd1b",
+  "10-integral-sign.json": "637b9f99ea2a7c374fad978e8571bd269258bdf5e9f0eed09cadf6afd1d149b2",
+  "11-chinese-character.json": "1008c8ed40546625d3e06690a63201aa059bd159e40db5ebbb5f3ac33c52a09d",
+  "12-math-formula.json": "ad43ba170a4e10514548ecc6b31f2272107134fe85459d09ee0eda51361c561b"
+}

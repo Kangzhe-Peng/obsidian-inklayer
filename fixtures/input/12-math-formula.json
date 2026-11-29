@@ -1,0 +1,157 @@
+{
+  "schemaVersion": 1,
+  "metadata": {
+    "name": "math-formula-integral-x2",
+    "capturedAt": "2026-08-20T00:00:00.000Z",
+    "device": "synthetic-pen",
+    "app": "inklayer fixture generator",
+    "presetId": "math-black",
+    "synthetic": true,
+    "notes": "Multi-stroke formula-like sample: integral, x, superscript 2, equals and result line."
+  },
+  "records": [
+    {
+      "type": "down",
+      "timeStamp": 0,
+      "sample": { "x": 20, "y": 10, "pressure": 0.4, "tiltX": 0, "tiltY": 0, "timeStamp": 0 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 12,
+      "sample": { "x": 18, "y": 70, "pressure": 0.55, "tiltX": 0, "tiltY": 0, "timeStamp": 12 },
+      "coalescedSamples": [
+        { "x": 15, "y": 30, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 4 },
+        { "x": 22, "y": 50, "pressure": 0.6, "tiltX": 0, "tiltY": 0, "timeStamp": 8 },
+        { "x": 18, "y": 70, "pressure": 0.55, "tiltX": 0, "tiltY": 0, "timeStamp": 12 }
+      ],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 14,
+      "sample": { "x": 12, "y": 75, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 14 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "down",
+      "timeStamp": 18,
+      "sample": { "x": 35, "y": 35, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 18 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 25,
+      "sample": { "x": 55, "y": 60, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 25 },
+      "coalescedSamples": [
+        { "x": 45, "y": 48, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 22 },
+        { "x": 55, "y": 60, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 25 }
+      ],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 27,
+      "sample": { "x": 55, "y": 60, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 27 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "down",
+      "timeStamp": 30,
+      "sample": { "x": 55, "y": 35, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 30 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 37,
+      "sample": { "x": 35, "y": 60, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 37 },
+      "coalescedSamples": [
+        { "x": 45, "y": 48, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 34 },
+        { "x": 35, "y": 60, "pressure": 0.5, "tiltX": 0, "tiltY": 0, "timeStamp": 37 }
+      ],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 39,
+      "sample": { "x": 35, "y": 60, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 39 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "down",
+      "timeStamp": 42,
+      "sample": { "x": 57, "y": 25, "pressure": 0.4, "tiltX": 0, "tiltY": 0, "timeStamp": 42 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 48,
+      "sample": { "x": 68, "y": 25, "pressure": 0.4, "tiltX": 0, "tiltY": 0, "timeStamp": 48 },
+      "coalescedSamples": [
+        { "x": 63, "y": 19, "pressure": 0.4, "tiltX": 0, "tiltY": 0, "timeStamp": 45 },
+        { "x": 68, "y": 25, "pressure": 0.4, "tiltX": 0, "tiltY": 0, "timeStamp": 48 }
+      ],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 50,
+      "sample": { "x": 68, "y": 25, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 50 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "down",
+      "timeStamp": 54,
+      "sample": { "x": 78, "y": 43, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 54 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 59,
+      "sample": { "x": 98, "y": 43, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 59 },
+      "coalescedSamples": [
+        { "x": 98, "y": 43, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 59 }
+      ],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 61,
+      "sample": { "x": 98, "y": 43, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 61 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "down",
+      "timeStamp": 64,
+      "sample": { "x": 78, "y": 52, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 64 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    },
+    {
+      "type": "move",
+      "timeStamp": 69,
+      "sample": { "x": 98, "y": 52, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 69 },
+      "coalescedSamples": [
+        { "x": 98, "y": 52, "pressure": 0.45, "tiltX": 0, "tiltY": 0, "timeStamp": 69 }
+      ],
+      "predictedSamples": []
+    },
+    {
+      "type": "up",
+      "timeStamp": 71,
+      "sample": { "x": 98, "y": 52, "pressure": 0, "tiltX": 0, "tiltY": 0, "timeStamp": 71 },
+      "coalescedSamples": [],
+      "predictedSamples": []
+    }
+  ]
+}
