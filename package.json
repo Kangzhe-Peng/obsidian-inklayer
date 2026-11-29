@@ -1,0 +1,70 @@
+{
+  "name": "obsidian-inklayer",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Obsidian handwriting and PDF annotation with layered ink rendering and pressure calibration.",
+  "main": "main.js",
+  "author": {
+    "name": "Kangzhe Peng",
+    "url": "https://github.com/Kangzhe-Peng"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Kangzhe-Peng/obsidian-inklayer.git"
+  },
+  "homepage": "https://github.com/Kangzhe-Peng/obsidian-inklayer",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit && node esbuild.config.mjs production",
+    "lint": "eslint . --max-warnings 0",
+    "lint:review": "eslint --config eslint.review.config.mjs --max-warnings 0 src",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "test": "vitest run",
+    "test:input-gate": "node scripts/input-gate.mjs",
+    "test:math-delimiter-gate": "vitest run tests/input/math-delimiter.test.ts",
+    "test:short-stroke-gate": "vitest run tests/ink/freehand.test.ts tests/ink/freehand-raster.test.ts",
+    "test:selection-gate": "node scripts/selection-move-gate.mjs",
+    "test:zoom-gate": "node scripts/zoom-gate.mjs",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "handwriting",
+    "pdf-annotation",
+    "incremental-rendering",
+    "pressure-calibration"
+  ],
+  "dependencies": {
+    "@huggingface/transformers": "4.2.0",
+    "fflate": "0.8.3",
+    "pdfjs-dist": "5.4.296",
+    "perfect-freehand": "1.2.3"
+  },
+  "devDependencies": {
+    "@codemirror/state": "6.5.0",
+    "@codemirror/view": "6.38.6",
+    "@eslint/js": "9.39.4",
+    "@types/node": "20.19.43",
+    "@vitest/coverage-v8": "4.1.12",
+    "esbuild": "0.25.12",
+    "eslint": "9.39.4",
+    "eslint-config-prettier": "9.1.2",
+    "eslint-plugin-obsidianmd": "0.4.1",
+    "obsidian": "1.13.1",
+    "prettier": "3.9.4",
+    "sharp": "0.35.3",
+    "tslib": "2.8.1",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.62.1",
+    "vite": "7.3.8",
+    "vitest": "4.1.12"
+  },
+  "overrides": {
+    "adm-zip": "^0.6.0",
+    "sharp": "0.35.3"
+  }
+}
