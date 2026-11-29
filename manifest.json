@@ -1,0 +1,10 @@
+{
+  "id": "inklayer",
+  "name": "inklayer",
+  "version": "0.1.0",
+  "minAppVersion": "1.7.2",
+  "description": "Handwrite and annotate PDFs with layered ink rendering and calibrated pen pressure.",
+  "author": "Kangzhe Peng",
+  "authorUrl": "https://github.com/Kangzhe-Peng",
+  "isDesktopOnly": false
+}

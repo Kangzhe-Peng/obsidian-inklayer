@@ -1,0 +1,160 @@
+# inklayer: default deny; new public files require an explicit reviewed allow rule.
+# gitignore is not a secret scanner and does not untrack already tracked files.
+*
+
+# Reviewed project root files
+!/.gitignore
+!/.gitattributes
+!/LICENSE
+!/NOTICE.md
+!/README.md
+!/package.json
+!/package-lock.json
+!/manifest.json
+!/versions.json
+!/styles.css
+!/tsconfig.json
+!/vitest.config.ts
+!/eslint.config.mjs
+!/eslint.review.config.mjs
+!/esbuild.config.mjs
+!/.npmrc
+!/.prettierignore
+!/.prettierrc
+!/CHANGELOG.md
+
+# Code and test sources, not arbitrary data inside those directories
+!/src/
+!/src/**/
+!/src/**/*.ts
+!/tests/
+!/tests/**/
+!/tests/**/*.ts
+
+# Only three non-deploying benchmark scripts
+!/scripts/
+!/scripts/input-gate.mjs
+!/scripts/selection-move-gate.mjs
+!/scripts/zoom-gate.mjs
+
+# Exact synthetic input and baseline fixtures
+!/fixtures/
+!/fixtures/input/
+!/fixtures/baselines/
+!/fixtures/legacy/
+!/fixtures/baselines/geometry-v1.sha256.json
+!/fixtures/input/01-slow-line.json
+!/fixtures/input/02-fast-flick.json
+!/fixtures/input/03-pressure-ramp.json
+!/fixtures/input/04-tight-curve.json
+!/fixtures/input/05-dot.json
+!/fixtures/input/06-cancel-salvage.json
+!/fixtures/input/07-coalesced-burst.json
+!/fixtures/input/08-predicted-tail.json
+!/fixtures/input/09-heavy-to-light.json
+!/fixtures/input/10-integral-sign.json
+!/fixtures/input/11-chinese-character.json
+!/fixtures/input/12-math-formula.json
+
+# Public reader-facing documentation only
+!/docs/
+
+# Future CI must be authored separately, not copied from private workflows
+!/.github/
+!/.github/workflows/
+!/.github/workflows/ci.yml
+
+# Hard exclusions at any depth
+node_modules/
+.npm-cache/
+.cache/
+.vite/
+.vitest/
+coverage/
+*.tsbuildinfo
+.obsidian/
+.local/
+.project-freeze/
+.claude/
+.codex/
+.agents/
+artifacts/
+staging/
+tmp/
+temp/
+backups/
+backup/
+evidence/
+research/
+notes/
+personal/
+private/
+screenshots/
+markdown文件备份/
+data.json
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
+.deploy-target*
+.active-recognition-backup-path
+**/deploy*
+**/*deploy*.ps1
+**/*deploy*.bat
+**/*adb*
+**/tablet-input-lab.mjs
+**/archive-tested-presets.mjs
+main.js
+main.js.map
+pdf.worker.min.mjs
+dist/
+build/
+*.map
+*.[iI][nN][kK].[mM][dD]
+*.[pP][dD][fF]
+*.[pP][nN][gG]
+*.[jJ][pP][gG]
+*.jpeg
+*.webp
+*.gif
+*.svg
+input-lab-*.json
+*.zip
+*.tar
+*.gz
+*.7z
+*.bak
+*.backup
+*.log
+.DS_Store
+Thumbs.db
+
+# Only these five decoded legacy test fixtures may bypass the note exclusion.
+# Adding another .ink.md requires a new per-file review; never allow the whole directory.
+!/fixtures/legacy/01-empty.ink.md
+!/fixtures/legacy/02-pen.ink.md
+!/fixtures/legacy/03-highlighter.ink.md
+!/fixtures/legacy/04-multi.ink.md
+!/fixtures/legacy/05-recognized.ink.md
+
+# Exact README demonstration GIFs approved on 2026-11-29.
+!/docs/assets/
+!/docs/assets/demo-math-writing.gif
+!/docs/assets/demo-pdf-annotation.gif
+!/docs/assets/demo-note-zoom.gif
+
+# Exact bilingual README and calibration guide approved on 2026-11-29.
+!/README_zh.md
+!/docs/math-calibration.md
+
+!/THIRD_PARTY_LICENSES.md
+
+# Local candidate packages; never source-control release binaries
+/release-artifacts/
+
+# Local administration and process audits are not public repository content.
+/AGENTS.md
+/project-identity.json
+/docs/audit/
