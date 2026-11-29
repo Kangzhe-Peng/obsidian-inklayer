@@ -1,0 +1,2074 @@
+/* InkedMark — view + toolbar styles. */
+
+.inkedmark-view {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  overflow: hidden;
+}
+
+/*
+ * Obsidian mobile chrome is useful but its tab strip plus view header can take
+ * several ruled-paper lines. Compact both only while the active leaf is a
+ * MathInk canvas; ordinary Markdown and every other view keep host defaults.
+ * The plugin toolbar remains unchanged so primary pen targets stay touchable.
+ */
+.is-mobile.inkedmark-compact-chrome {
+  --header-height: var(--inkedmark-compact-view-header-height, 28px);
+  --tab-height: var(--inkedmark-compact-tab-height, 30px);
+}
+
+.is-mobile.inkedmark-compact-chrome .workspace-tab-header-container {
+  height: var(--inkedmark-compact-tab-height, 30px);
+  min-height: var(--inkedmark-compact-tab-height, 30px);
+}
+
+.is-mobile.inkedmark-compact-chrome .workspace-tab-header-container-inner,
+.is-mobile.inkedmark-compact-chrome .workspace-tab-header,
+.is-mobile.inkedmark-compact-chrome .workspace-tab-header-inner {
+  min-height: 0;
+  height: var(--inkedmark-compact-tab-height, 30px);
+}
+
+.is-mobile.inkedmark-compact-chrome .workspace-tab-header-inner {
+  padding-top: 0;
+  padding-bottom: 0;
+}
+
+.is-mobile.inkedmark-compact-chrome .workspace-leaf.mod-active .view-header {
+  flex: 0 0 var(--inkedmark-compact-view-header-height, 28px);
+  min-height: var(--inkedmark-compact-view-header-height, 28px);
+  height: var(--inkedmark-compact-view-header-height, 28px);
+}
+
+.is-mobile.inkedmark-compact-chrome .workspace-leaf.mod-active .view-header-title-container,
+.is-mobile.inkedmark-compact-chrome .workspace-leaf.mod-active .view-header-nav-buttons,
+.is-mobile.inkedmark-compact-chrome .workspace-leaf.mod-active .view-actions {
+  min-height: 0;
+  height: var(--inkedmark-compact-view-header-height, 28px);
+  align-items: center;
+}
+
+.is-mobile.inkedmark-compact-chrome .workspace-leaf.mod-active .view-header .clickable-icon {
+  min-width: var(--inkedmark-compact-view-button-size, 26px);
+  min-height: var(--inkedmark-compact-view-button-size, 26px);
+  width: var(--inkedmark-compact-view-button-size, 26px);
+  height: var(--inkedmark-compact-view-button-size, 26px);
+  padding: 3px;
+}
+
+.inkedmark-toolbar {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  overflow: visible;
+  border-bottom: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  flex: 0 0 auto;
+}
+
+.inkedmark-toolbar-scroll {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 6px 8px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  touch-action: pan-x;
+  -webkit-overflow-scrolling: touch;
+}
+
+.inkedmark-toolbar-scroll::-webkit-scrollbar {
+  height: 4px;
+}
+
+.inkedmark-page-template-control {
+  position: relative;
+  display: flex;
+}
+
+.inkedmark-page-template-panel,
+.inkedmark-tool-popover {
+  position: absolute;
+  top: calc(100% + 8px);
+  z-index: 30;
+  width: 220px;
+  padding: 10px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  box-shadow: var(--shadow-l);
+  background: var(--background-primary);
+}
+
+.inkedmark-page-template-panel {
+  left: 0;
+  display: none;
+}
+
+.inkedmark-page-template-panel.is-open {
+  display: block;
+}
+
+.inkedmark-page-template-choices {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.inkedmark-toolbar .inkedmark-page-template-choices button {
+  width: 100%;
+}
+
+.inkedmark-page-template-lock-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.inkedmark-page-color-row {
+  margin-top: 10px;
+}
+
+.inkedmark-page-color-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 30px);
+  align-items: center;
+  gap: 6px;
+}
+
+.inkedmark-toolbar .inkedmark-page-color-theme {
+  width: auto;
+  min-width: 48px;
+  padding-inline: 8px;
+  font-size: var(--font-ui-smaller);
+}
+
+.inkedmark-page-color-controls input[type="color"] {
+  width: 38px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.inkedmark-page-width-row {
+  margin-top: 10px;
+}
+
+.inkedmark-page-width-presets {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.inkedmark-toolbar .inkedmark-page-width-choice {
+  width: 100%;
+  min-width: 0;
+  padding-inline: 3px;
+  font-size: var(--font-ui-smaller);
+}
+
+.inkedmark-toolbar .inkedmark-page-template-lock {
+  width: 36px;
+}
+
+.inkedmark-eraser-editor {
+  width: 240px;
+}
+
+.inkedmark-toolbar .inkedmark-page-color-swatch {
+  width: 30px;
+  min-width: 30px;
+  padding: 0;
+  border: 2px solid var(--background-modifier-border);
+  border-radius: 50%;
+  background: var(--inkedmark-page-choice);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14);
+}
+
+.inkedmark-toolbar .inkedmark-page-color-swatch.is-active {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 2px;
+  background: var(--inkedmark-page-choice);
+}
+
+.inkedmark-select-editor {
+  width: 250px;
+}
+
+.inkedmark-selection-heading,
+.inkedmark-selection-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inkedmark-selection-heading {
+  margin-bottom: 8px;
+  font-weight: var(--font-semibold);
+}
+
+.inkedmark-selection-count {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-weight: normal;
+}
+
+.inkedmark-selection-shapes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.inkedmark-toolbar .inkedmark-selection-shapes button,
+.inkedmark-toolbar .inkedmark-selection-delete {
+  width: 100%;
+}
+
+.inkedmark-selection-row {
+  margin-top: 8px;
+}
+
+.inkedmark-selection-row input[type="color"] {
+  width: 42px;
+  height: 30px;
+  padding: 2px;
+}
+
+.inkedmark-selection-slider-row {
+  margin-top: 10px;
+}
+
+.inkedmark-selection-slider-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 3px;
+}
+
+.inkedmark-selection-slider-value {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  font-variant-numeric: tabular-nums;
+}
+
+.inkedmark-selection-slider-row input[type="range"] {
+  width: 100%;
+  margin: 0;
+}
+
+.inkedmark-selection-step-controls {
+  display: flex;
+  gap: 4px;
+}
+
+.inkedmark-toolbar .inkedmark-selection-step-controls button {
+  min-width: 42px;
+  width: auto;
+}
+
+.inkedmark-toolbar .inkedmark-selection-delete {
+  margin-top: 10px;
+  color: var(--text-error);
+}
+
+.inkedmark-toolbar button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 6px;
+  cursor: pointer;
+}
+
+/* Obsidian mobile themes can resolve the shared icon-size variable to a very
+   small value. Keep toolbar glyphs readable without changing their buttons. */
+.inkedmark-toolbar .inkedmark-icon-button > svg,
+.inkedmark-toolbar .inkedmark-page-template-toggle > svg,
+.inkedmark-toolbar .inkedmark-page-template-choice > svg,
+.inkedmark-toolbar .inkedmark-page-template-lock > svg,
+.inkedmark-toolbar .inkedmark-preset-manage > svg {
+  flex: 0 0 18px;
+  width: 18px;
+  min-width: 18px;
+  height: 18px;
+  min-height: 18px;
+}
+
+.inkedmark-toolbar button.is-active {
+  color: var(--text-on-accent);
+  background: var(--interactive-accent);
+}
+
+.inkedmark-toolbar .inkedmark-sep {
+  width: 1px;
+  height: 22px;
+  background: var(--background-modifier-border);
+  margin: 0 2px;
+}
+
+/* Compact mode keeps the complete Inline tool set while returning height to paper. */
+.inkedmark-toolbar-compact {
+  width: 100%;
+}
+
+.inkedmark-toolbar-compact .inkedmark-toolbar-scroll {
+  gap: 3px;
+  padding: 3px 5px;
+}
+
+.inkedmark-toolbar-compact button {
+  min-width: 28px;
+  height: 28px;
+  padding-inline: 4px;
+}
+
+.inkedmark-toolbar-compact .inkedmark-sep {
+  height: 18px;
+  margin-inline: 1px;
+}
+
+.inkedmark-toolbar-compact .inkedmark-status {
+  font-size: var(--font-ui-smaller);
+}
+
+/* Pen Box: a collapsed-by-default floating rail that never consumes canvas space. */
+.inkedmark-pen-box {
+  position: absolute;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.inkedmark-inline-editor {
+  position: relative;
+}
+
+.inkedmark-pen-box.is-docked-left {
+  left: 14px;
+  right: auto;
+}
+
+.inkedmark-pen-box.is-docked-right {
+  right: 14px;
+  left: auto;
+  align-items: flex-end;
+}
+
+.inkedmark-pen-box > * {
+  pointer-events: auto;
+}
+
+.inkedmark-pen-box-panel {
+  display: none;
+  align-items: center;
+  flex-direction: column;
+  width: 58px;
+  max-height: min(var(--inkedmark-pen-box-panel-max-height, 68vh), 560px);
+  padding: 6px;
+  overflow-y: auto;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-s);
+  background: color-mix(in srgb, var(--background-primary) 94%, transparent);
+  backdrop-filter: blur(12px);
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+
+.inkedmark-pen-box.is-expanded .inkedmark-pen-box-panel {
+  display: flex;
+}
+
+.inkedmark-toolbar.is-document-overview-open .inkedmark-pen-box {
+  display: none;
+}
+
+.inkedmark-pen-box-shelf {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inkedmark-toolbar .inkedmark-preset,
+.inkedmark-toolbar .inkedmark-preset-manage,
+.inkedmark-toolbar .inkedmark-pen-box-toggle {
+  position: relative;
+  flex: 0 0 auto;
+  width: 46px;
+  min-width: 46px;
+  height: 50px;
+  padding: 3px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+}
+
+.inkedmark-toolbar .inkedmark-preset:hover,
+.inkedmark-toolbar .inkedmark-preset-manage:hover {
+  background: var(--background-modifier-hover);
+}
+
+.inkedmark-toolbar .inkedmark-preset.is-active {
+  border-color: var(--interactive-accent);
+  background: color-mix(in srgb, var(--interactive-accent) 12%, var(--background-primary));
+}
+
+.inkedmark-preset-icon {
+  position: absolute;
+  top: 5px;
+  left: 9px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  color: var(--inkedmark-preset-color);
+  border: 1px solid color-mix(in srgb, var(--inkedmark-preset-color) 65%, var(--text-muted));
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--inkedmark-preset-color) 20%, var(--background-primary));
+}
+
+.inkedmark-preset-icon svg {
+  width: 19px;
+  height: 19px;
+  stroke-width: 2.2;
+}
+
+.inkedmark-preset-size {
+  position: absolute;
+  right: 3px;
+  bottom: 1px;
+  min-width: 18px;
+  padding: 0 3px;
+  color: var(--text-muted);
+  font-size: 9px;
+  line-height: 14px;
+  text-align: center;
+  border-radius: 999px;
+  background: var(--background-secondary);
+}
+
+.inkedmark-toolbar .inkedmark-preset-manage {
+  height: 38px;
+  margin-top: 4px;
+  color: var(--text-muted);
+  border-top: 1px solid var(--background-modifier-border);
+  border-radius: 0 0 9px 9px;
+}
+
+.inkedmark-toolbar .inkedmark-pen-box-toggle {
+  width: 50px;
+  min-width: 50px;
+  height: 50px;
+  color: var(--text-on-accent);
+  border-color: color-mix(
+    in srgb,
+    var(--interactive-accent) 72%,
+    var(--background-modifier-border)
+  );
+  border-radius: 14px;
+  box-shadow: var(--shadow-s);
+  background: var(--interactive-accent);
+  cursor: grab;
+  touch-action: none;
+}
+
+.inkedmark-pen-box.is-dragging .inkedmark-pen-box-toggle {
+  cursor: grabbing;
+}
+
+.inkedmark-toolbar .inkedmark-pen-box-toggle svg {
+  width: 23px;
+  height: 23px;
+}
+
+.inkedmark-pen-box-toggle-count {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 19px;
+  height: 19px;
+  padding-inline: 4px;
+  color: var(--text-normal);
+  font-size: 10px;
+  font-weight: var(--font-semibold);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: var(--background-primary);
+}
+
+.inkedmark-preset-editor {
+  position: absolute;
+  left: 66px;
+  bottom: 0;
+  width: min(250px, calc(100vw - 104px));
+  padding: 12px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  box-shadow: var(--shadow-l);
+  background: var(--background-primary);
+}
+
+.inkedmark-pen-box.is-docked-right .inkedmark-preset-editor {
+  right: 66px;
+  left: auto;
+}
+
+.inkedmark-preset-editor-heading,
+.inkedmark-preset-editor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.inkedmark-preset-editor-heading {
+  margin-bottom: 12px;
+  font-weight: var(--font-semibold);
+}
+
+.inkedmark-toolbar .inkedmark-preset-editor-heading button {
+  width: 28px;
+  min-width: 28px;
+  height: 28px;
+  padding: 0;
+}
+
+.inkedmark-preset-editor-row input[type="color"] {
+  width: 38px;
+  height: 30px;
+  padding: 2px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.inkedmark-preset-editor-label {
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.inkedmark-preset-editor-value {
+  font-size: var(--font-ui-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.inkedmark-preset-editor-palette {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  margin: 9px 0 14px;
+}
+
+.inkedmark-toolbar .inkedmark-preset-editor-swatch {
+  width: 25px;
+  min-width: 25px;
+  height: 25px;
+  padding: 0;
+  border: 1px solid var(--background-modifier-border-hover);
+  border-radius: 50%;
+}
+
+.inkedmark-preset-size-slider {
+  width: 100%;
+  margin: 10px 0 2px;
+  accent-color: var(--interactive-accent);
+}
+
+.modal.inkedmark-pen-box-modal {
+  width: min(94vw, 1040px);
+  max-width: none;
+  max-height: min(90vh, 900px);
+}
+
+.inkedmark-pen-box-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin: 2px 0 22px;
+  padding: 18px 20px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  background: var(--background-secondary);
+}
+
+.inkedmark-pen-box-intro h3,
+.inkedmark-pen-box-intro p {
+  margin: 0;
+}
+
+.inkedmark-pen-box-intro p {
+  margin-top: 4px;
+  color: var(--text-muted);
+}
+
+.inkedmark-pen-box-add-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: 0 0 auto;
+}
+
+.inkedmark-pen-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 14px;
+}
+
+.inkedmark-pen-card,
+.inkedmark-pen-add-card {
+  min-height: 250px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 14px;
+  background: var(--background-primary-alt);
+}
+
+.inkedmark-pen-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.inkedmark-pen-card.is-active {
+  border-color: var(--interactive-accent);
+  box-shadow: 0 0 0 1px var(--interactive-accent);
+}
+
+.inkedmark-pen-card-preview {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 92px;
+  background: var(--background-secondary);
+}
+
+.inkedmark-pen-card-stroke {
+  width: 62%;
+  height: clamp(3px, calc(var(--inkedmark-pen-preview-size, 5) * 1px), 16px);
+  border-radius: 999px;
+  background: var(--inkedmark-preset-color);
+  opacity: 0.92;
+  transform: rotate(-7deg);
+  box-shadow: 20px 8px 0 -2px color-mix(in srgb, var(--inkedmark-preset-color) 74%, transparent);
+}
+
+.inkedmark-pen-card-active {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  color: var(--text-on-accent);
+  font-size: 11px;
+  font-weight: var(--font-semibold);
+  border-radius: 999px;
+  background: var(--interactive-accent);
+}
+
+.inkedmark-pen-card-active svg {
+  width: 13px;
+  height: 13px;
+}
+
+.inkedmark-pen-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px;
+}
+
+.inkedmark-pen-card-body h4 {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--font-ui-medium);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inkedmark-pen-card-specs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.inkedmark-pen-card-specs span {
+  padding: 3px 7px;
+  color: var(--text-muted);
+  font-size: 11px;
+  border-radius: 999px;
+  background: var(--background-secondary);
+}
+
+.inkedmark-pen-use {
+  width: 100%;
+  margin-top: auto;
+}
+
+.inkedmark-pen-use.is-selected {
+  color: var(--text-muted);
+  background: var(--background-secondary);
+}
+
+.inkedmark-pen-card-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.inkedmark-pen-card-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  min-height: 32px;
+}
+
+.inkedmark-pen-card-action {
+  flex: 1 1 auto;
+  min-width: 72px;
+}
+
+.inkedmark-pen-card-icon-action {
+  flex: 0 0 32px;
+  width: 32px;
+  padding: 0;
+}
+
+.inkedmark-pen-card-actions svg {
+  width: 15px;
+  height: 15px;
+}
+
+.inkedmark-pen-add-card {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px;
+  color: var(--text-muted);
+  border-style: dashed;
+  cursor: pointer;
+}
+
+.inkedmark-pen-add-card:hover {
+  color: var(--text-normal);
+  border-color: var(--interactive-accent);
+  background: var(--background-modifier-hover);
+}
+
+.inkedmark-pen-add-card-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 50px;
+  height: 50px;
+  color: var(--interactive-accent);
+  border-radius: 50%;
+  background: var(--background-secondary);
+}
+
+.inkedmark-pen-add-card-title {
+  color: var(--text-normal);
+  font-weight: var(--font-semibold);
+}
+
+.inkedmark-pen-add-card-hint {
+  max-width: 170px;
+  font-size: var(--font-ui-smaller);
+  text-align: center;
+}
+
+.inkedmark-pen-box-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.inkedmark-pen-box-utility {
+  justify-content: flex-end;
+  padding-top: 16px;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.inkedmark-pen-box-setting-name {
+  padding-inline-start: 8px;
+  border-inline-start: 8px solid var(--inkedmark-preset-color);
+}
+
+.modal.inkedmark-pen-editor-modal {
+  width: min(96vw, 1180px);
+  max-width: none;
+  max-height: min(94vh, 960px);
+}
+
+.inkedmark-pen-editor-intro {
+  margin: 0 0 16px;
+  color: var(--text-muted);
+}
+
+.inkedmark-pen-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(340px, 0.9fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.inkedmark-pen-editor-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.inkedmark-pen-editor-section,
+.inkedmark-live-preview-card,
+.inkedmark-pen-preview-empty,
+.inkedmark-pen-advanced {
+  padding: 14px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 12px;
+  background: var(--background-primary-alt);
+}
+
+.inkedmark-pen-editor-section h3,
+.inkedmark-live-preview-card h3,
+.inkedmark-live-preview-card h4 {
+  margin: 0;
+}
+
+.inkedmark-pen-editor-section-desc,
+.inkedmark-live-preview-card > p,
+.inkedmark-pen-advanced > p,
+.inkedmark-pen-preview-empty {
+  margin: 5px 0 12px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.inkedmark-tuning-recipes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.inkedmark-tuning-recipe {
+  display: flex;
+  align-items: flex-start;
+  flex-direction: column;
+  gap: 3px;
+  min-height: 72px;
+  padding: 10px;
+  text-align: start;
+  white-space: normal;
+}
+
+.inkedmark-tuning-recipe-title {
+  font-weight: var(--font-semibold);
+}
+
+.inkedmark-tuning-recipe-desc,
+.inkedmark-tuning-field-desc {
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.35;
+}
+
+.inkedmark-tuning-field {
+  display: grid;
+  grid-template-columns: minmax(140px, 0.8fr) minmax(180px, 1.2fr);
+  gap: 12px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.inkedmark-tuning-field-name {
+  font-weight: var(--font-medium);
+}
+
+.inkedmark-tuning-field-controls {
+  display: grid;
+  grid-template-columns: minmax(100px, 1fr) 72px;
+  gap: 8px;
+  align-items: center;
+}
+
+.inkedmark-tuning-field-controls input[type="range"] {
+  width: 100%;
+  accent-color: var(--interactive-accent);
+}
+
+.inkedmark-tuning-number {
+  width: 72px;
+  text-align: end;
+}
+
+.inkedmark-pen-advanced summary {
+  cursor: pointer;
+  font-weight: var(--font-semibold);
+}
+
+.inkedmark-pen-editor-preview-column {
+  position: sticky;
+  top: 0;
+}
+
+.inkedmark-live-preview-surface {
+  position: relative;
+  height: clamp(240px, 37vh, 390px);
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 10px;
+  background-color: #fffefb;
+  background-image:
+    linear-gradient(#d9e7f5 1px, transparent 1px),
+    linear-gradient(90deg, #d9e7f5 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.inkedmark-live-preview-surface svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+.inkedmark-live-preview-hint {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  left: 10px;
+  color: #65758a;
+  font-size: 11px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.inkedmark-pressure-summary {
+  min-height: 36px;
+  margin-top: 10px;
+  padding: 8px 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  border-radius: 8px;
+  background: var(--background-secondary);
+}
+
+.inkedmark-preview-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.inkedmark-pressure-graph {
+  margin-top: 16px;
+}
+
+.inkedmark-pressure-graph svg {
+  display: block;
+  width: 100%;
+  max-height: 150px;
+  margin-top: 8px;
+  border-radius: 8px;
+  background: var(--background-secondary);
+}
+
+.inkedmark-pressure-graph-guide {
+  fill: none;
+  stroke: var(--background-modifier-border-hover);
+  stroke-width: 1.5;
+}
+
+.inkedmark-pressure-graph-curve {
+  fill: none;
+  stroke: var(--interactive-accent);
+  stroke-linecap: round;
+  stroke-width: 4;
+}
+
+@media (max-width: 700px) {
+  .inkedmark-pen-box-intro {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .inkedmark-pen-box-add-button {
+    justify-content: center;
+  }
+
+  .inkedmark-pen-card-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .inkedmark-pen-editor-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .inkedmark-pen-editor-preview-column {
+    position: static;
+    grid-row: 1;
+  }
+
+  .inkedmark-tuning-field {
+    grid-template-columns: 1fr;
+    gap: 7px;
+  }
+
+  .inkedmark-tuning-recipes {
+    grid-template-columns: 1fr;
+  }
+
+  .inkedmark-status {
+    display: none;
+  }
+}
+
+.inkedmark-file-input {
+  display: none;
+}
+
+.modal.inkedmark-replay-modal {
+  width: min(94vw, 900px);
+  max-width: none;
+}
+
+.inkedmark-replay-stats {
+  white-space: pre-wrap;
+  color: var(--text-muted);
+}
+
+.inkedmark-replay-comparison {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.inkedmark-replay-panel h3 {
+  margin: 0 0 6px;
+  font-size: var(--font-ui-small);
+}
+
+.inkedmark-replay-preview {
+  min-height: 260px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-primary);
+}
+
+.inkedmark-replay-preview svg {
+  width: 100%;
+  height: 260px;
+}
+
+@media (max-width: 700px) {
+  .inkedmark-replay-comparison {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Settings-tab support footer. */
+.inkedmark-support {
+  margin-top: 1em;
+  font-size: var(--font-ui-small);
+  color: var(--text-muted);
+}
+
+/* Settings-tab callout (iPad Scribble guidance). */
+.inkedmark-callout {
+  margin: 0 0 1em;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 4px solid var(--interactive-accent);
+  background: var(--background-secondary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+.inkedmark-callout-title {
+  margin-bottom: 4px;
+  font-weight: var(--font-semibold);
+  color: var(--text-normal);
+}
+
+/* Declarative settings rows (Obsidian ≥ 1.13) that render a full-width custom
+   block (callout, support footer) instead of a standard name/control row. */
+.setting-item.inkedmark-plain-row {
+  display: block;
+  border-top: none;
+  padding: 0;
+}
+
+/* Settings-tab wide text field (endpoint URL): stack the label above a
+   full-width input so long URLs stay readable, especially on mobile. */
+.inkedmark-wide-text {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.inkedmark-wide-text .setting-item-info {
+  margin-right: 0;
+}
+
+.inkedmark-wide-text .setting-item-control {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+
+.inkedmark-wide-text .setting-item-control input {
+  width: 100%;
+}
+
+/* Inline ```inkedmark``` embed (reading mode + Live Preview). */
+.inkedmark-embed {
+  margin: 0.5em 0;
+}
+
+.inkedmark-embed-editable {
+  position: relative;
+  /* Room for the corner button so it never covers the ink's top-right corner. */
+  padding-right: 34px;
+}
+
+/* Corner button that opens the block in the editor modal (same expand icon
+   and placement as Obsidian's file-embed "open" affordance). */
+.inkedmark-embed-edit {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  opacity: 0.7;
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+/* Live Preview draws its own "edit block" button in the same corner on hover;
+   sit beside it instead of underneath. */
+.markdown-source-view .inkedmark-embed-edit {
+  right: 34px;
+}
+
+.markdown-source-view .inkedmark-embed-editable {
+  padding-right: 62px;
+}
+
+.inkedmark-embed-edit:hover {
+  opacity: 1;
+  color: var(--text-normal);
+}
+
+/* Editor modal for inline blocks: a large, flex-column modal so the drawing
+   surface gets the height (fills the screen on mobile). */
+.modal.inkedmark-inline-modal {
+  display: flex;
+  flex-direction: column;
+  width: min(98vw, 1400px);
+  max-width: none;
+  height: 94dvh;
+  max-height: 94dvh;
+  padding-bottom: 0;
+}
+
+.is-mobile .modal.inkedmark-inline-modal {
+  width: 100vw;
+  max-width: 100vw;
+  height: 100dvh;
+  max-height: 100dvh;
+  margin: 0;
+  padding: max(3px, env(safe-area-inset-top)) 5px max(3px, env(safe-area-inset-bottom));
+  border-radius: 0;
+}
+
+.is-mobile .modal.inkedmark-inline-modal .modal-title {
+  min-height: 30px;
+  margin: 0;
+  padding: 0 38px 2px 2px;
+  font-size: var(--font-ui-medium);
+  line-height: 30px;
+}
+
+.is-mobile .modal.inkedmark-inline-modal .modal-close-button {
+  top: max(3px, env(safe-area-inset-top));
+  right: 5px;
+  width: 30px;
+  height: 30px;
+}
+
+.modal.inkedmark-inline-modal .modal-content {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.inkedmark-inline-editor .inkedmark-surface {
+  flex: 1 1 auto;
+  min-height: 240px;
+}
+
+.inkedmark-inline-caption {
+  width: 100%;
+}
+
+.inkedmark-inline-footer {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 8px 0;
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+.is-mobile .inkedmark-inline-footer {
+  gap: 5px;
+  min-height: 34px;
+  padding: 3px 0 0;
+}
+
+.is-mobile .inkedmark-inline-footer button {
+  height: 30px;
+  padding: 0 12px;
+}
+
+.is-mobile .inkedmark-inline-hint {
+  display: none;
+}
+
+.inkedmark-inline-hint {
+  margin-right: auto;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.inkedmark-inline-save-status {
+  margin-right: auto;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.inkedmark-embed-canvas {
+  display: block;
+  border-radius: 6px;
+  background: var(--background-primary);
+  box-shadow: 0 0 0 1px var(--background-modifier-border);
+}
+
+.inkedmark-embed-caption {
+  margin-top: 4px;
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.inkedmark-embed-title {
+  display: block;
+  margin-bottom: 4px;
+  font-size: var(--font-ui-smaller);
+  font-weight: var(--font-semibold);
+}
+
+.inkedmark-embed-empty {
+  padding: 8px 10px;
+  border-radius: 6px;
+  border: 1px dashed var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small);
+}
+
+/* Text-layer panel: the searchable markdown body. */
+.inkedmark-textpanel {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px 8px 8px;
+  border-top: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+}
+
+.inkedmark-textpanel-label {
+  font-size: var(--font-ui-smaller);
+  color: var(--text-muted);
+}
+
+.inkedmark-textpanel-input {
+  width: 100%;
+  min-height: 96px;
+  max-height: 30vh;
+  resize: vertical;
+  font-family: var(--font-text);
+  font-size: var(--font-ui-small);
+}
+
+/* Diagnostic input overlay (toggled via command / settings). */
+.inkedmark-hud {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 5;
+  pointer-events: none;
+  white-space: pre;
+  font-family: var(--font-monospace, monospace);
+  font-size: 11px;
+  line-height: 1.35;
+  color: #66ccff;
+  background: rgba(0, 0, 0, 0.6);
+  padding: 6px 8px;
+  border-radius: 6px;
+  max-width: 70%;
+}
+
+.inkedmark-status {
+  margin-left: auto;
+  padding: 0 8px;
+  font-size: 11px;
+  font-family: var(--font-monospace, monospace);
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* The build/stroke diagnostic is useful on desktop, but on tablets it can
+   consume a quarter of the single-row toolbar and squeeze every icon. */
+.is-mobile .inkedmark-status {
+  display: none;
+}
+
+.inkedmark-swatch {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  border: 2px solid var(--background-modifier-border);
+  cursor: pointer;
+  padding: 0;
+}
+
+.inkedmark-swatch.is-active {
+  border-color: var(--text-normal);
+  box-shadow: 0 0 0 2px var(--interactive-accent);
+}
+
+/* Vertical paper-roll surface: a viewport-clipped stack. The canvases are
+   pinned to the visible viewport; a transparent scroll overlay on top owns
+   scrolling and pointer input. */
+.inkedmark-surface {
+  position: relative;
+  flex: 1 1 auto;
+  overflow: hidden;
+  background: var(--background-secondary);
+}
+
+/* Visible "page" behind the ink, pinned to the viewport (uniform color). */
+.inkedmark-paper-bg {
+  position: absolute;
+  top: 0;
+  background: var(--inkedmark-paper-color, var(--background-primary));
+  box-shadow: 0 0 0 1px var(--background-modifier-border);
+  z-index: 0;
+}
+
+.inkedmark-pdf-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.inkedmark-pdf-page {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  max-width: none;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--text-muted) 32%, transparent),
+    0 2px 10px color-mix(in srgb, #000 18%, transparent);
+  pointer-events: none;
+}
+
+.inkedmark-pdf-page.is-error {
+  outline: 2px dashed var(--text-error);
+  outline-offset: -2px;
+}
+
+.inkedmark-pdf-page-controls-note {
+  padding: 8px 10px;
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller);
+  line-height: 1.35;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.inkedmark-image-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.inkedmark-canvas-image {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  max-width: none;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+}
+
+.inkedmark-canvas-image.is-missing {
+  border: 1px dashed var(--text-error);
+  background:
+    linear-gradient(
+      135deg,
+      transparent 46%,
+      var(--text-error) 47%,
+      var(--text-error) 53%,
+      transparent 54%
+    ),
+    var(--background-secondary);
+}
+
+.inkedmark-canvas-image.is-selected {
+  outline: 1px solid color-mix(in srgb, var(--interactive-accent) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.inkedmark-selection-handle-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: none;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.inkedmark-selection-handle-layer.is-visible {
+  display: block;
+}
+
+.inkedmark-selection-handle {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 2px solid #fff;
+  border-radius: 50%;
+  background: var(--interactive-accent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--interactive-accent) 75%, #000);
+  pointer-events: auto;
+  touch-action: none;
+  transform: translate(-50%, -50%);
+}
+
+.inkedmark-selection-handle.is-nw,
+.inkedmark-selection-handle.is-se {
+  cursor: nwse-resize;
+}
+
+.inkedmark-selection-handle.is-ne,
+.inkedmark-selection-handle.is-sw {
+  cursor: nesw-resize;
+}
+
+.inkedmark-paper-bg.is-template-ruled,
+.inkedmark-paper-bg.is-template-grid {
+  --inkedmark-paper-line: color-mix(in srgb, var(--text-muted) 28%, transparent);
+  background-color: var(--inkedmark-paper-color, var(--background-primary));
+  background-position: var(--inkedmark-paper-offset-x, 0px) var(--inkedmark-paper-offset-y, 0px);
+}
+
+.inkedmark-paper-bg.is-template-ruled {
+  background-image: linear-gradient(to bottom, var(--inkedmark-paper-line) 1px, transparent 1px);
+  background-size: 100% var(--inkedmark-paper-spacing, 54px);
+}
+
+.inkedmark-paper-bg.is-template-grid {
+  background-image:
+    linear-gradient(to right, var(--inkedmark-paper-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--inkedmark-paper-line) 1px, transparent 1px);
+  background-position:
+    var(--inkedmark-paper-offset-x, 0px) var(--inkedmark-paper-offset-y, 0px),
+    var(--inkedmark-paper-offset-x, 0px) var(--inkedmark-paper-offset-y, 0px);
+  background-size:
+    var(--inkedmark-paper-spacing, 54px) var(--inkedmark-paper-spacing, 54px),
+    var(--inkedmark-paper-spacing, 54px) var(--inkedmark-paper-spacing, 54px);
+}
+
+.inkedmark-canvas {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  pointer-events: none;
+}
+
+.inkedmark-canvas-dry {
+  z-index: 1;
+}
+
+.inkedmark-canvas-wet {
+  z-index: 2;
+}
+
+/* Transparent overlay that scrolls and receives pen/touch input. touch-action
+   is none so iOS WebKit never hijacks a pen drag as a scroll (which cuts
+   strokes short); navigation uses an app-controlled two-finger gesture. */
+.inkedmark-scroll {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  z-index: 3;
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.inkedmark-eraser-cursor {
+  position: absolute;
+  z-index: 4;
+  display: none;
+  box-sizing: border-box;
+  pointer-events: none;
+  border: 1.5px solid color-mix(in srgb, var(--text-normal) 78%, transparent);
+  border-radius: 50%;
+  background: color-mix(in srgb, var(--background-primary) 18%, transparent);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--background-primary) 70%, transparent);
+  transform: translate(-50%, -50%);
+}
+
+.inkedmark-paper {
+  position: relative;
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.inkedmark-page-overlay {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.inkedmark-page-marker {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  border-top: 2px solid color-mix(in srgb, var(--text-muted) 58%, transparent);
+  color: var(--text-muted);
+  font-size: 11px;
+  line-height: 18px;
+  text-align: right;
+}
+
+.inkedmark-page-marker.is-first {
+  display: none;
+}
+
+/* The PDF canvases already expose exact page edges and inter-page gaps. */
+.inkedmark-surface.is-pdf .inkedmark-page-marker {
+  display: none;
+}
+
+.inkedmark-page-indicator {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 5;
+  padding: 4px 9px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--background-primary) 88%, transparent);
+  color: var(--text-muted);
+  font-size: 12px;
+  pointer-events: none;
+  backdrop-filter: blur(6px);
+}
+
+.inkedmark-document-overview {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  display: flex;
+  width: min(42vw, 290px);
+  min-width: 210px;
+  flex-direction: column;
+  border-left: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  box-shadow: -8px 0 24px rgb(0 0 0 / 18%);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(100%);
+  transition:
+    transform 140ms ease,
+    opacity 140ms ease;
+}
+
+.inkedmark-document-overview.is-open {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.inkedmark-document-overview-header {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 10px 0 14px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  font-weight: 600;
+}
+
+.inkedmark-document-overview-header button {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 24px;
+}
+
+.inkedmark-document-overview-list {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 12px;
+}
+
+.inkedmark-document-overview-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.inkedmark-document-overview-tabs button {
+  min-width: 0;
+  min-height: 34px;
+  padding: 4px 3px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inkedmark-document-overview-tabs button.is-active {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.inkedmark-document-overview-page {
+  display: grid;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  margin: 0 0 12px;
+  padding: 5px;
+  overflow: hidden;
+  box-sizing: border-box;
+  grid-template-columns: minmax(0, 1fr) 24px;
+  align-items: center;
+  gap: 6px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--background-secondary);
+  color: var(--text-muted);
+}
+
+.inkedmark-document-overview-page.is-current {
+  border-color: var(--interactive-accent);
+}
+
+.inkedmark-document-page-preview {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  contain: paint;
+  border: 1px solid var(--background-modifier-border);
+  background: #fff;
+}
+
+.inkedmark-document-page-preview svg {
+  position: relative;
+  z-index: 1;
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+/* Retain the original overview-page containment contract for host themes. */
+.inkedmark-document-overview-page svg {
+  height: auto;
+  overflow: hidden;
+  contain: paint;
+}
+
+.inkedmark-document-preview-pdf {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+
+.inkedmark-document-outline-row {
+  display: grid;
+  width: 100%;
+  min-height: 38px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px 6px calc(8px + var(--outline-depth, 0) * 13px);
+  border: 0;
+  border-bottom: 1px solid var(--background-modifier-border);
+  border-radius: 0;
+  background: transparent;
+  text-align: start;
+}
+
+.inkedmark-document-outline-row:hover {
+  background: var(--background-modifier-hover);
+}
+
+.inkedmark-document-outline-title {
+  overflow: hidden;
+  color: var(--text-normal);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inkedmark-document-outline-page {
+  color: var(--text-muted);
+  font-size: 11px;
+  white-space: nowrap;
+}
+
+.inkedmark-document-overview-empty {
+  padding: 24px 8px;
+  color: var(--text-muted);
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+.inkedmark-document-bookmark-add {
+  width: 100%;
+  margin-bottom: 12px;
+}
+
+.inkedmark-document-bookmark {
+  margin-bottom: 14px;
+  padding: 6px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--background-secondary);
+}
+
+.inkedmark-document-bookmark.is-current {
+  border-color: var(--interactive-accent);
+}
+
+.inkedmark-document-bookmark-preview {
+  display: block;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 0;
+  background: transparent;
+}
+
+.inkedmark-document-bookmark-editor {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 5px 8px;
+  align-items: center;
+  padding-top: 7px;
+}
+
+.inkedmark-document-bookmark-editor input {
+  min-width: 0;
+}
+
+.inkedmark-document-bookmark-editor span,
+.inkedmark-document-bookmark-editor button {
+  color: var(--text-muted);
+  font-size: 11px;
+}
+
+.inkedmark-document-bookmark-editor button {
+  grid-column: 2;
+  padding: 2px 6px;
+}
+
+/* Wet layer hidden while idle (renderer toggles the class, not inline styles). */
+.inkedmark-wet-hidden {
+  visibility: hidden;
+}
+
+.inkedmark-embed-canvas {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Independent link-sticker toolbar control. */
+.inkedmark-link-control {
+  display: flex;
+  flex: 0 0 auto;
+}
+
+.inkedmark-link-editor {
+  display: grid;
+  gap: 6px;
+  width: 220px;
+}
+
+.inkedmark-link-editor-heading {
+  margin-bottom: 2px;
+  font-weight: var(--font-semibold);
+}
+
+.inkedmark-toolbar .inkedmark-link-editor-action {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.inkedmark-toolbar .inkedmark-link-editor-action.is-primary {
+  color: var(--text-on-accent);
+  border-color: var(--interactive-accent);
+  background: var(--interactive-accent);
+}
+/* Linked-note sticker: a folded paper tab above ink, while the transparent
+   scroll/input layer remains the sole pointer target. */
+.inkedmark-link-sticker-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.inkedmark-link-sticker {
+  --inkedmark-link-paper: color-mix(in srgb, var(--interactive-accent) 10%, #fff8cf);
+  --inkedmark-link-edge: color-mix(in srgb, var(--interactive-accent) 42%, #ad8426);
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  padding: 8px 16px 8px 10px;
+  overflow: hidden;
+  color: color-mix(in srgb, var(--text-normal) 90%, #2b2414);
+  border: 1px solid var(--inkedmark-link-edge);
+  border-radius: 13px 13px 4px 13px;
+  background:
+    linear-gradient(105deg, color-mix(in srgb, #fff 48%, transparent), transparent 44%),
+    var(--inkedmark-link-paper);
+  box-shadow:
+    0 6px 14px color-mix(in srgb, #000 18%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 72%, transparent);
+  pointer-events: none;
+  user-select: none;
+  transform-origin: center;
+}
+
+.theme-dark .inkedmark-link-sticker {
+  --inkedmark-link-paper: color-mix(in srgb, var(--interactive-accent) 20%, #3c3520);
+  --inkedmark-link-edge: color-mix(in srgb, var(--interactive-accent) 55%, #b6953e);
+  color: var(--text-normal);
+}
+
+.inkedmark-link-sticker::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 22%;
+  width: 40%;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: color-mix(in srgb, var(--interactive-accent) 38%, transparent);
+}
+
+.inkedmark-link-sticker-chain {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  color: var(--text-on-accent);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1;
+  border-radius: 10px;
+  background: var(--interactive-accent);
+  box-shadow: 0 2px 6px color-mix(in srgb, var(--interactive-accent) 38%, transparent);
+}
+
+.inkedmark-link-sticker-copy {
+  display: flex;
+  flex: 1 1 auto;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.inkedmark-link-sticker-kicker {
+  color: color-mix(in srgb, var(--text-muted) 80%, var(--interactive-accent));
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: 0.13em;
+}
+
+.inkedmark-link-sticker-title {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inkedmark-link-sticker-meta {
+  margin-top: 3px;
+  overflow: hidden;
+  color: var(--text-muted);
+  font-size: 9px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.inkedmark-link-sticker-fold {
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  width: 18px;
+  height: 18px;
+  clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  background: color-mix(in srgb, var(--inkedmark-link-edge) 68%, #fff);
+  filter: drop-shadow(-1px -1px 1px color-mix(in srgb, #000 18%, transparent));
+}
+
+
+.inkedmark-link-sticker.is-compact {
+  gap: 5px;
+  padding: 5px 9px 5px 6px;
+  border-radius: 9px 9px 3px 9px;
+}
+
+.inkedmark-link-sticker.is-compact .inkedmark-link-sticker-chain {
+  width: 22px;
+  height: 22px;
+  border-radius: 7px;
+  font-size: 13px;
+}
+
+.inkedmark-link-sticker.is-compact .inkedmark-link-sticker-title {
+  margin-top: 0;
+  font-size: 10px;
+}
+
+.inkedmark-link-sticker.is-compact .inkedmark-link-sticker-meta {
+  margin-top: 1px;
+  font-size: 8px;
+}
+
+.inkedmark-link-sticker.is-icon-only {
+  gap: 0;
+  padding: 3px;
+  border-radius: 8px 8px 3px 8px;
+}
+
+.inkedmark-link-sticker.is-icon-only .inkedmark-link-sticker-chain {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.inkedmark-link-sticker.is-icon-only .inkedmark-link-sticker-copy,
+.inkedmark-link-sticker.is-icon-only .inkedmark-link-sticker-fold,
+.inkedmark-link-sticker.is-icon-only::before {
+  display: none;
+}
+.inkedmark-link-sticker.is-selected {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: 3px;
+  box-shadow:
+    0 8px 18px color-mix(in srgb, var(--interactive-accent) 25%, transparent),
+    inset 0 1px 0 color-mix(in srgb, #fff 72%, transparent);
+}
+
+.inkedmark-link-sticker.is-link-target {
+  animation: inkedmark-link-target-pulse 520ms ease-out 3;
+}
+
+@keyframes inkedmark-link-target-pulse {
+  0%,
+  100% {
+    filter: brightness(1);
+    transform: scale(1);
+  }
+  50% {
+    filter: brightness(1.14);
+    transform: scale(1.045);
+  }
+}
